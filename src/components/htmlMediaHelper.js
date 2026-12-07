@@ -1,4 +1,4 @@
-import { Events as HlsEvents, ErrorTypes as HlsErrorTypes } from 'hls.js/dist/hls.js';
+import { Events as HlsEvents, ErrorTypes as HlsErrorTypes, ErrorDetails as HlsErrorDetails } from 'hls.js/dist/hls.js';
 
 import appSettings from '../scripts/settings/appSettings';
 import browser from '../scripts/browser';
@@ -300,6 +300,22 @@ export function bindEventsToHlsPlayer(instance, hls, elem, onErrorFn, resolve, r
 
                     break;
                 case HlsErrorTypes.MEDIA_ERROR:
+                    // The manifest declares codecs the client cannot decode, so recovery attempts
+                    // (recoverMediaError/swapAudioCodec) cannot help and would only loop forever.
+                    if (data.details === HlsErrorDetails.MANIFEST_INCOMPATIBLE_CODECS_ERROR) {
+                        console.debug('fatal media error: manifest declares unsupported codecs, cannot recover');
+                        hls.destroy();
+
+                        if (reject) {
+                            reject(MediaError.MEDIA_NOT_SUPPORTED);
+                            reject = null;
+                        } else {
+                            onErrorInternal(instance, MediaError.MEDIA_NOT_SUPPORTED);
+                        }
+
+                        break;
+                    }
+
                     console.debug('fatal media error encountered, try to recover');
                     handleHlsJsMediaError(instance, reject);
                     reject = null;
