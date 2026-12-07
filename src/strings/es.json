@@ -1617,6 +1617,7 @@
     "AirPlay": "AirPlay",
     "PlaybackError.FATAL_HLS_ERROR": "Un error fatal se encontró en el stream HLS.",
     "PlaybackError.MEDIA_NOT_SUPPORTED": "La reproducción falló porque el medio no es compatible con este cliente.",
+    "PlaybackError.MEDIA_NOT_SUPPORTED_WITH_CODECS": "La reproducción falló: este dispositivo no puede reproducir {0}. La transcodificación está deshabilitada en el servidor, así que el medio no puede convertirse. Habilita la transcodificación de vídeo para el usuario, usa un cliente que soporte estos formatos, o un dispositivo capaz de decodificarlos.",
     "PlaybackError.NETWORK_ERROR": "La reproducción falló por un error de red.",
     "PlaybackError.NO_MEDIA_ERROR": "No ha sido posible encontrar un medio válido para reproducir.",
     "PlaybackError.PLAYER_ERROR": "La reproducción falló por un error fatal del reproductor.",

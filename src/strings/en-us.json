@@ -1424,6 +1424,7 @@
     "PlaybackError.FATAL_HLS_ERROR": "A fatal error was encountered in the HLS stream.",
     "PlaybackError.MEDIA_DECODE_ERROR": "Playback failed due to an error decoding the media.",
     "PlaybackError.MEDIA_NOT_SUPPORTED": "Playback failed because the media is not supported by this client.",
+    "PlaybackError.MEDIA_NOT_SUPPORTED_WITH_CODECS": "Playback failed: this device cannot play {0}. Transcoding is disabled on the server, so the media cannot be converted for it. Enable video transcoding for the user, use a client that supports these formats, or a device that can decode them.",
     "PlaybackError.NETWORK_ERROR": "Playback failed due to a network error.",
     "PlaybackError.NO_MEDIA_ERROR": "Unable to find a valid media source to play.",
     "PlaybackError.PLAYER_ERROR": "Playback failed due to a fatal player error.",

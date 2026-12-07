@@ -21,6 +21,7 @@ import loading from '../loading/loading';
 import { appHost } from '../apphost';
 import alert from '../alert';
 import { includesAny } from '../../utils/container.ts';
+import { buildPlaybackErrorText } from '../../utils/codecDescription';
 import { getItems } from 'lib/jellyfin-apiclient/utils/getItems';
 import { getItemBackdropImageUrl } from 'lib/jellyfin-apiclient/utils/backdropImage';
 import { toItemsRequest } from 'lib/jellyfin-apiclient/utils/legacyItemsQuery';
@@ -638,9 +639,14 @@ function validatePlaybackInfoResult(instance, result) {
     return true;
 }
 
-function showPlaybackInfoErrorMessage(instance, errorCode) {
+function showPlaybackInfoErrorMessage(instance, errorCode, streamInfo) {
     alert({
-        text: globalize.translate(errorCode),
+        text: buildPlaybackErrorText(
+            errorCode,
+            streamInfo?.mediaSource?.MediaStreams,
+            streamInfo?.audioStreamIndex,
+            globalize.translate
+        ),
         title: globalize.translate('HeaderPlaybackError')
     });
 }
@@ -3611,7 +3617,10 @@ export class PlaybackManager {
             }
 
             if (errorOccurred) {
-                showPlaybackInfoErrorMessage(self, 'PlaybackError' + displayErrorCode);
+                showPlaybackInfoErrorMessage(self, 'PlaybackError' + displayErrorCode, {
+                    mediaSource: streamInfo?.mediaSource,
+                    audioStreamIndex: streamInfo?.audioStreamIndex
+                });
             } else if (newPlayer) {
                 const apiClient = ServerConnections.getApiClient(nextItem.item.ServerId);
 
