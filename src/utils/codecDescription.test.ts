@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { MediaStream } from '@jellyfin/sdk/lib/generated-client';
 
 /**
  * FASE 10 RED tests for naming concrete codecs in the playback error dialog.
@@ -20,8 +21,14 @@ interface TestMediaStream {
     Codec?: string | null;
 }
 
+// The generated MediaStreamType is an enum, so plain string literals are not assignable to
+// MediaStream. Cast through unknown to keep the literals readable in the tests below.
+const asStreams = (streams: TestMediaStream[]) => streams as unknown as MediaStream[];
+
 // Realistic payload for the HEVC failure case: one hevc video track and six ac3 audio tracks.
-const realWorldHevcStreams: TestMediaStream[] = [
+// Cast to MediaStream: only Type and Codec are meaningful to the description builder, and the
+// generated MediaStreamType is an enum that would force every literal below to be cast in place.
+const realWorldHevcStreams = asStreams([
     { Type: 'Video', Codec: 'hevc' },
     { Type: 'Audio', Codec: 'ac3' },
     { Type: 'Audio', Codec: 'ac3' },
@@ -29,7 +36,7 @@ const realWorldHevcStreams: TestMediaStream[] = [
     { Type: 'Audio', Codec: 'ac3' },
     { Type: 'Audio', Codec: 'ac3' },
     { Type: 'Audio', Codec: 'ac3' }
-];
+]);
 
 describe('Utils: codecDescription', () => {
     describe('Method: getUnsupportedCodecDescription', () => {
